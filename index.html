@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elevate: The Virta Performance Essentials Toolkit</title>
+    <!-- Brand Fonts: Figtree (Sans) and Neuton (Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Neuton:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        virta: {
+                            darkBlue: '#102d51',
+                            blue: '#005ee7',
+                            lightBlue: '#d1edff',
+                            orange: '#ef7b41',
+                            gold: '#ffcd51',
+                            cream: '#fff1d1',
+                            darkGreen: '#376c5f',
+                            green: '#82d8af',
+                            mint: '#cafae3',
+                            lilac: '#7c46d9'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Figtree', 'sans-serif'],
+                        serif: ['Neuton', 'serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                        'slide-up': 'slideUp 0.4s ease-out forwards',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+                        slideUp: { '0%': { transform: 'translateY(20px)', opacity: '0' }, '100%': { transform: 'translateY(0)', opacity: '1' } }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            overflow-x: hidden;
+        }
+        
+        body {
+            background-color: #FDFDFD;
+            color: #102d51;
+            scroll-behavior: smooth;
+        }
+
+        .current-divider {
+            height: 100px;
+            width: 100%;
+            background-color: #102d51;
+            clip-path: ellipse(80% 100% at 50% 0%);
+        }
+
+        .tab-active {
+            background-color: white !important;
+            color: #005ee7 !important;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .animate-current {
+            animation: flow 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes flow {
+            from { transform: translateX(-5%) skewX(-1deg); }
+            to { transform: translateX(5%) skewX(1deg); }
+        }
+
+        .brand-heading {
+            font-family: 'Neuton', serif;
+            letter-spacing: -0.01em;
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .perf-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .perf-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 50px -12px rgba(16, 45, 81, 0.15);
+        }
+
+        .dept-btn-active {
+            background-color: #005ee7 !important;
+            color: white !important;
+            box-shadow: 0 10px 15px -3px rgba(0, 94, 231, 0.2);
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #102d51; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #005ee7; }
+
+        .form-input {
+            width: 100%;
+            background-color: #F9FAFB;
+            border: 1px solid #F3F4F6;
+            border-radius: 1rem;
+            padding: 1.25rem;
+            font-size: 0.875rem;
+            transition: all 0.3s;
+            outline: none;
+            resize: none;
+            min-height: 120px;
+        }
+        .form-input:focus {
+            background-color: white;
+            border-color: #005ee7;
+            box-shadow: 0 0 0 4px rgba(0, 94, 231, 0.05);
+        }
+        
+        .role-toggle-active {
+            background-color: #102d51 !important;
+            color: white !important;
+            box-shadow: 0 10px 20px -5px rgba(16, 45, 81, 0.3);
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        .preview-modal {
+            background-color: rgba(16, 45, 81, 0.9);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- Header Section -->
+    <header class="bg-virta-darkBlue text-white pt-8 pb-24 relative overflow-hidden w-full">
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <svg class="w-full h-full animate-current" viewBox="0 0 1440 320" preserveAspectRatio="none">
+                <path fill="#d1edff" d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,224C672,245,768,267,864,250.7C960,235,1056,181,1152,165.3C1248,149,1344,171,1392,181.3L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+            </svg>
+        </div>
+
+        <div class="max-w-screen-2xl mx-auto px-6 md:px-12 relative z-10">
+            <div class="flex flex-col lg:flex-row justify-between items-center mb-16 gap-8">
+                <div class="flex items-center">
+                    <div class="flex items-center text-white group cursor-default">
+                        <span class="text-4xl font-black tracking-tighter lowercase">virta</span>
+                    </div>
+                    <div class="h-8 w-px bg-white/20 hidden md:block mx-8"></div>
+                    <span class="text-xl font-light tracking-wide text-white/70">Elevate Essentials Toolkit</span>
+                </div>
+
+                <nav class="flex p-1.5 rounded-2xl glass-nav shadow-2xl flex-wrap justify-center gap-1">
+                    <button onclick="switchTab('roadmap')" id="btn-roadmap" class="px-4 md:px-6 py-3 rounded-xl text-sm font-bold transition-all hover:bg-white/10 flex items-center gap-2">
+                        <i class="fa-solid fa-route"></i> Roadmap
+                    </button>
+                    <button onclick="switchTab('toolkit')" id="btn-toolkit" class="px-4 md:px-6 py-3 rounded-xl text-sm font-bold transition-all hover:bg-white/10 flex items-center gap-2">
+                        <i class="fa-solid fa-book-open"></i> Playbook
+                    </button>
+                    <button onclick="switchTab('explorer')" id="btn-explorer" class="px-4 md:px-6 py-3 rounded-xl text-sm font-bold transition-all hover:bg-white/10 flex items-center gap-2">
+                        <i class="fa-solid fa-compass"></i> Explorer
+                    </button>
+                    <button onclick="switchTab('planner')" id="btn-planner" class="px-4 md:px-6 py-3 rounded-xl text-sm font-bold transition-all hover:bg-white/10 flex items-center gap-2">
+                        <i class="fa-solid fa-pen-nib"></i> My Template
+                    </button>
+                </nav>
+            </div>
+
+            <div class="max-w-4xl">
+                <h2 class="brand-heading text-5xl md:text-8xl mb-8 font-bold leading-[1.05]">Define your impact. <br><span class="text-virta-blue">Drive reversal.</span></h2>
+                <p class="text-virta-lightBlue text-xl md:text-3xl leading-relaxed font-light max-w-2xl opacity-90">An outcome-driven framework to align on what great looks like and unlock your team's highest performance.</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="current-divider"></div>
+
+    <main class="max-w-screen-2xl mx-auto px-6 md:px-12 -mt-16 relative z-20 pb-32">
+        
+        <!-- SECTION: ROADMAP -->
+        <div id="section-roadmap" class="animate-fade-in space-y-12">
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Step 1 -->
+                <div class="perf-card bg-white p-10 rounded-[40px] shadow-sm border border-gray-100 flex flex-col">
+                    <div class="flex items-center mb-8">
+                        <div class="w-16 h-16 rounded-2xl bg-virta-mint flex items-center justify-center text-virta-darkGreen font-bold text-2xl shadow-inner">01</div>
+                        <div class="ml-6">
+                            <h3 class="brand-heading text-3xl font-bold">Define</h3>
+                            <p class="text-virta-darkGreen text-xs font-black uppercase tracking-widest">Initial Alignment</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-8 flex-grow text-lg leading-relaxed">Establish the baseline. Draft role expectations using the <strong>"Three Pillars"</strong> and align with your manager or direct reports.</p>
+                    <ul class="text-sm space-y-3 text-gray-500">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-virta-green"></i> Draft rubric</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-virta-green"></i> Align on success indicators</li>
+                    </ul>
+                </div>
+                <!-- Step 2 -->
+                <div class="perf-card bg-white p-10 rounded-[40px] shadow-sm border border-gray-100 flex flex-col">
+                    <div class="flex items-center mb-8">
+                        <div class="w-16 h-16 rounded-2xl bg-virta-lightBlue flex items-center justify-center text-virta-blue font-bold text-2xl shadow-inner">02</div>
+                        <div class="ml-6">
+                            <h3 class="brand-heading text-3xl font-bold">Integrate</h3>
+                            <p class="text-virta-blue text-xs font-black uppercase tracking-widest">Ritual Mapping</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-8 flex-grow text-lg leading-relaxed">Embed "Great" into weekly 1:1s, quarterly reviews, and team Slack culture. Make expectations visible and living.</p>
+                    <ul class="text-sm space-y-3 text-gray-500">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-virta-blue"></i> Map to 1:1 docs</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-virta-blue"></i> Link to OKRs</li>
+                    </ul>
+                </div>
+                <!-- Step 3 -->
+                <div class="perf-card bg-white p-10 rounded-[40px] shadow-sm border border-gray-100 flex flex-col">
+                    <div class="flex items-center mb-8">
+                        <div class="w-16 h-16 rounded-2xl bg-virta-cream flex items-center justify-center text-virta-orange font-bold text-2xl shadow-inner">03</div>
+                        <div class="ml-6">
+                            <h3 class="brand-heading text-3xl font-bold">Calibrate</h3>
+                            <p class="text-virta-orange text-xs font-black uppercase tracking-widest">Continuous Feedback</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-8 flex-grow text-lg leading-relaxed">Regularly review progress. Adjust indicators as the role evolves and use for promotion or performance discussions.</p>
+                    <ul class="text-sm space-y-3 text-gray-500">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-virta-orange"></i> Quarterly check-ins</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-virta-orange"></i> Gap analysis sessions</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: PLAYBOOK -->
+        <div id="section-toolkit" class="hidden animate-fade-in space-y-12">
+            <div class="max-w-5xl mx-auto space-y-16">
+                <div class="text-center mb-12">
+                    <h3 class="brand-heading text-5xl mb-4 text-virta-darkBlue">The Three Pillars of Great</h3>
+                    <p class="text-gray-500 text-xl font-light">The foundation of every performance conversation at Virta.</p>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-8">
+                    <div class="bg-virta-mint/30 p-10 rounded-[32px] border border-virta-mint flex flex-col">
+                        <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-virta-darkGreen mb-6 shadow-sm"><i class="fa-solid fa-bullseye"></i></div>
+                        <h4 class="font-black text-xs uppercase tracking-widest text-virta-darkGreen mb-2">Pillar 01</h4>
+                        <h5 class="brand-heading text-3xl mb-4 font-bold">Core Delivery</h5>
+                        <p class="text-gray-600 leading-relaxed mb-6">The "What." The specific outputs and results unique to your functional role.</p>
+                        <div class="mt-auto pt-6 border-t border-virta-darkGreen/10">
+                            <p class="text-xs font-bold text-virta-darkGreen uppercase italic">Example: "Achieve 95% SLA on member tickets"</p>
+                        </div>
+                    </div>
+                    <div class="bg-virta-lightBlue/30 p-10 rounded-[32px] border border-virta-lightBlue flex flex-col">
+                        <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-virta-blue mb-6 shadow-sm"><i class="fa-solid fa-comments"></i></div>
+                        <h4 class="font-black text-xs uppercase tracking-widest text-virta-blue mb-2">Pillar 02</h4>
+                        <h5 class="brand-heading text-3xl mb-4 font-bold">Show Up</h5>
+                        <p class="text-gray-600 leading-relaxed mb-6">The "How." Cultural alignment, behavioral expectations, and how you collaborate with peers.</p>
+                        <div class="mt-auto pt-6 border-t border-virta-blue/10">
+                            <p class="text-xs font-bold text-virta-blue uppercase italic">Example: "Radical transparency in Slack updates"</p>
+                        </div>
+                    </div>
+                    <div class="bg-virta-cream/30 p-10 rounded-[32px] border border-virta-gold flex flex-col">
+                        <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-virta-orange mb-6 shadow-sm"><i class="fa-solid fa-hourglass-half"></i></div>
+                        <h4 class="font-black text-xs uppercase tracking-widest text-virta-orange mb-2">Pillar 03</h4>
+                        <h5 class="brand-heading text-3xl mb-4 font-bold">Resource Use</h5>
+                        <p class="text-gray-600 leading-relaxed mb-6">The "Scale." How effectively you manage time, budget, or people to drive efficiency.</p>
+                        <div class="mt-auto pt-6 border-t border-virta-orange/10">
+                            <p class="text-xs font-bold text-virta-orange uppercase italic">Example: "Leverage AI to reduce manual tasks by 20%"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Self-Check Section -->
+                <div class="bg-white p-12 rounded-[48px] border border-gray-100 shadow-xl">
+                    <h3 class="brand-heading text-3xl mb-8 flex items-center gap-3">
+                        <i class="fa-solid fa-clipboard-check text-virta-blue"></i> Quick Self-Calibration
+                    </h3>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="space-y-4">
+                            <p class="text-sm font-bold text-gray-500 uppercase tracking-tighter">Deliver</p>
+                            <label class="flex items-start gap-3 p-4 bg-gray-50 rounded-2xl cursor-pointer hover:bg-white border border-transparent hover:border-virta-blue transition-all">
+                                <input type="checkbox" class="mt-1 w-5 h-5 accent-virta-blue">
+                                <span class="text-sm text-gray-700">Did I meet all my critical task deadlines this week?</span>
+                            </label>
+                        </div>
+                        <div class="space-y-4">
+                            <p class="text-sm font-bold text-gray-500 uppercase tracking-tighter">Show Up</p>
+                            <label class="flex items-start gap-3 p-4 bg-gray-50 rounded-2xl cursor-pointer hover:bg-white border border-transparent hover:border-virta-blue transition-all">
+                                <input type="checkbox" class="mt-1 w-5 h-5 accent-virta-blue">
+                                <span class="text-sm text-gray-700">Did I provide helpful feedback or support to a peer?</span>
+                            </label>
+                        </div>
+                        <div class="space-y-4">
+                            <p class="text-sm font-bold text-gray-500 uppercase tracking-tighter">Scale</p>
+                            <label class="flex items-start gap-3 p-4 bg-gray-50 rounded-2xl cursor-pointer hover:bg-white border border-transparent hover:border-virta-blue transition-all">
+                                <input type="checkbox" class="mt-1 w-5 h-5 accent-virta-blue">
+                                <span class="text-sm text-gray-700">Did I delegate or deprioritize low-value tasks?</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: EXPLORER -->
+        <div id="section-explorer" class="hidden animate-fade-in">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <div class="lg:w-1/3">
+                    <div class="bg-white rounded-[32px] shadow-xl border p-8 sticky top-8">
+                        <div class="mb-8">
+                            <h4 class="brand-heading text-3xl mb-4">Department Hub</h4>
+                            <!-- Search Bar -->
+                            <div class="relative group">
+                                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-300 group-focus-within:text-virta-blue transition-colors"></i>
+                                <input type="text" id="dept-search" onkeyup="filterDepts()" placeholder="Search teams..." class="w-full bg-gray-50 border-gray-100 border rounded-xl py-3 pl-12 pr-4 text-sm focus:ring-4 focus:ring-virta-blue/5 focus:border-virta-blue outline-none transition-all">
+                            </div>
+                        </div>
+                        <div class="space-y-1 h-[400px] overflow-y-auto pr-2 custom-scrollbar" id="dept-list"></div>
+                    </div>
+                </div>
+                <div class="lg:w-2/3">
+                    <div id="dept-detail" class="bg-white rounded-[40px] shadow-2xl border min-h-[600px] flex items-center justify-center overflow-hidden transition-all duration-500">
+                         <div class="text-center p-20">
+                             <div class="w-24 h-24 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-8 text-gray-300">
+                                 <i class="fa-solid fa-compass text-4xl animate-pulse-slow"></i>
+                             </div>
+                             <h3 class="brand-heading text-3xl text-gray-400">Select a department to explore</h3>
+                             <p class="text-gray-400 mt-4 max-w-xs mx-auto">See how different teams define their pillars and success metrics.</p>
+                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION: PLANNER -->
+        <div id="section-planner" class="hidden animate-fade-in max-w-5xl mx-auto">
+            <div class="bg-white rounded-[48px] shadow-2xl border border-gray-100 overflow-hidden">
+                <div class="bg-virta-darkBlue p-16 text-white text-center relative">
+                    <div class="relative z-10">
+                        <h3 class="brand-heading text-5xl mb-6">"What Great Looks Like" Builder</h3>
+                        <p class="text-virta-lightBlue text-xl font-light opacity-80 max-w-2xl mx-auto">Craft your personalized performance roadmap. Define what success looks like and how it's measured.</p>
+                    </div>
+                    <i class="fa-solid fa-pen-fancy absolute top-10 right-10 text-white/5 text-9xl"></i>
+                </div>
+
+                <div class="p-8 md:p-20">
+                    <div class="flex justify-center mb-16">
+                        <div class="bg-gray-100 p-2 rounded-[24px] flex shadow-inner">
+                            <button onclick="togglePlannerRole('ic')" id="role-ic" class="px-12 py-4 rounded-[20px] text-sm font-black uppercase tracking-wider transition-all role-toggle-active">Individual Contributor</button>
+                            <button onclick="togglePlannerRole('leader')" id="role-leader" class="px-12 py-4 rounded-[20px] text-sm font-black uppercase tracking-wider transition-all">Leader</button>
+                        </div>
+                    </div>
+
+                    <div id="planner-form" class="space-y-16"></div>
+
+                    <div class="mt-20 pt-16 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-8">
+                        <button onclick="clearPlanner()" class="px-8 py-4 rounded-2xl font-bold text-gray-400 hover:text-virta-orange transition-all flex items-center gap-3">
+                            <i class="fa-solid fa-trash-can"></i> Reset Draft
+                        </button>
+                        <div class="flex gap-4 w-full md:w-auto">
+                            <button onclick="openPreview()" class="w-full md:w-auto bg-gray-100 text-gray-700 px-8 py-5 rounded-2xl font-bold hover:bg-gray-200 transition-all flex items-center justify-center gap-3">
+                                <i class="fa-solid fa-eye"></i> Preview
+                            </button>
+                            <button onclick="exportPlanner()" class="w-full md:w-auto bg-virta-blue text-white px-12 py-5 rounded-2xl font-bold shadow-2xl shadow-virta-blue/20 hover:bg-virta-darkBlue hover:-translate-y-1 transition-all flex items-center justify-center gap-3">
+                                <i class="fa-solid fa-copy"></i> Copy to Clipboard
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- PREVIEW MODAL -->
+    <div id="preview-modal" class="fixed inset-0 z-[100] preview-modal hidden items-center justify-center p-6">
+        <div class="bg-white w-full max-w-4xl max-h-[90vh] rounded-[40px] shadow-2xl overflow-hidden flex flex-col">
+            <div class="p-8 border-b flex justify-between items-center bg-gray-50">
+                <h4 class="brand-heading text-2xl font-bold">Your Great Rubric Preview</h4>
+                <button onclick="closePreview()" class="w-10 h-10 rounded-full hover:bg-gray-200 flex items-center justify-center transition-all"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="preview-content" class="p-12 overflow-y-auto space-y-12">
+                <!-- Preview content injected here -->
+            </div>
+            <div class="p-8 border-t flex justify-end gap-4 bg-gray-50">
+                <button onclick="closePreview()" class="px-6 py-3 font-bold text-gray-500 hover:text-gray-800 transition-all">Back to Edit</button>
+                <button onclick="exportPlanner()" class="bg-virta-blue text-white px-10 py-3 rounded-xl font-bold">Confirm & Copy</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="fixed bottom-10 left-1/2 -translate-x-1/2 bg-virta-darkBlue text-white px-10 py-5 rounded-3xl shadow-2xl transition-all opacity-0 translate-y-10 pointer-events-none z-50 flex items-center gap-4">
+        <div class="w-8 h-8 rounded-full bg-virta-mint text-virta-darkGreen flex items-center justify-center"><i class="fa-solid fa-check"></i></div>
+        <span id="toast-message" class="font-bold">Copied to clipboard!</span>
+    </div>
+
+    <footer class="bg-virta-darkBlue text-white pt-24 pb-12 px-6 w-full">
+        <div class="max-w-screen-2xl mx-auto px-6 md:px-12 text-center">
+            <div class="flex justify-center mb-12">
+                <div class="flex items-center text-white">
+                    <span class="text-3xl font-black tracking-tighter lowercase">virta</span>
+                </div>
+            </div>
+            <p class="text-[10px] opacity-30 uppercase tracking-[0.3em]">&copy; 2026 Virta Health. Confidential - For Internal Use Only.</p>
+        </div>
+    </footer>
+
+    <script>
+        const departments = {
+            "Health Coaching": {
+                icon: "fa-person-chalkboard",
+                summary: "Driving member transformations through metabolic expertise and extreme empathy.",
+                core: "Guided by the Virta Coaching Approach, we deliver high-quality member experiences and impactful outcomes, always prioritizing what's best for our members to drive lasting behavior change.",
+                showup: "We positively and productively contribute to an environment where everyone can do their best work, upholding the Virtan values. We communicate professionally, taking responsibility for how we show up. We navigate change with adaptability and agility.",
+                resources: "We use Virta's resources responsibly and thoughtfully by effectively managing our time and work. We prioritize the right activities to maximize our impact. We adhere to key Virta workflows and policies.",
+                indicators: ["Member Engagement & Biomarker Logging", "Nutritional Ketosis Adherence", "Coaching Quality (QA) & CSAT", "Sustained Behavior Change Milestones", "Effective Panel Management"]
+            },
+            "Nurse Coach": {
+                icon: "fa-user-nurse",
+                summary: "Delivering safe, personalized, evidence-based coaching that drives meaningful member health outcomes.",
+                core: "Deliver safe, personalized, evidence-based coaching that drives meaningful member health outcomes.",
+                showup: "Contribute positively to team culture through professional communication, reliability, and a growth mindset.",
+                resources: "Manage workload intentionally to prioritize member needs and ensure consistent, high-quality execution.",
+                indicators: ["Strong member outcomes", "High-quality coaching", "Timely, accurate documentation", "Consistent participation", "Reliable prioritization"]
+            },
+            "Continuity Clinician (CC)": {
+                icon: "fa-user-doctor",
+                summary: "Providing safe, guideline-aligned clinical care that drives metabolic outcomes.",
+                core: "Provide safe, guideline-aligned clinical care that drives metabolic outcomes through a nutrition-first, deprescription-forward approach.",
+                showup: "Collaborate effectively and communicate clearly while reinforcing trust and consistency across the care team.",
+                resources: "Focus clinical effort on the highest-impact work to maximize outcomes, safety, and efficiency.",
+                indicators: ["Clinical outcomes (e.g., T2D reversal)", "High-quality care", "Strong cross-functional collaboration", "Efficient panel management", "Reduction in low-value work"]
+            },
+            "Client Success": {
+                icon: "fa-handshake",
+                summary: "Maximizing value and health outcomes for our enterprise and health plan partners.",
+                core: "Drive client outcomes by building trusted relationships, delivering measurable value, and proactively managing account success.",
+                showup: "Demonstrate professionalism, ownership, and adaptability while strengthening relationships internally and externally.",
+                resources: "Prioritize high-impact activities that drive client outcomes, retention, and growth.",
+                indicators: ["Client outcomes (NPS, retention, expansion)", "Strong client relationships", "Identification and mitigation of account risks", "Consistent delivery of high-quality outputs", "Effective prioritization and operational discipline"]
+            },
+            "Engineering": {
+                icon: "fa-laptop-code",
+                summary: "Building robust, secure clinical platforms that enable metabolic reversal at scale.",
+                core: "Build for scale and impact. Deliver high-integrity systems and features that drive measurable business value and health outcomes.",
+                showup: "Own the outcome. Collaborate with peers to ensure technical excellence, delivering the right solutions with speed and clarity.",
+                resources: "Optimize development cycle velocity and infrastructure costs. Rigorous tech debt management.",
+                indicators: ["Service Availability", "Change Failure Rate", "Lead Time for Changes"]
+            },
+            "Product & Design": {
+                icon: "fa-rocket",
+                summary: "Defining the future of clinical technology to make reversal effortless.",
+                core: "Define and ship features that drive member engagement and clinical efficacy.",
+                showup: "User-centric obsession. Pivot quickly based on data. Bridge the gap between engineering and clinical teams.",
+                resources: "Rigorous roadmap prioritization. Maximize feature impact relative to dev effort.",
+                indicators: ["Feature Adoption Rate", "NPS (Member & Clinician)", "Product Lifecycle Velocity"]
+            },
+            "Clinical Ops": {
+                icon: "fa-stethoscope",
+                summary: "Ensuring every member receives the highest standard of evidence-based care.",
+                core: "Safe medical management of reversal. Ensure all clinical protocols are followed and updated.",
+                showup: "Medical integrity without compromise. Empathetic leadership in high-stress clinical scenarios.",
+                resources: "Efficient clinic staffing. Reduction in 'time-to-reversal' through protocol optimization.",
+                indicators: ["Clinical Protocol Compliance", "Provider Response Time", "Patient Safety Events (Zero Goal)"]
+            },
+            "Growth, Marketing & Sales": {
+                icon: "fa-chart-line",
+                summary: "Expanding Virta's mission by reaching more members and partners through persuasive storytelling.",
+                core: "Drive top-line revenue growth and lead generation. Secure high-impact enterprise partnerships.",
+                showup: "Mission-driven obsession. Data-backed experimentation. Seamless alignment between brand and revenue.",
+                resources: "Optimize marketing spend and CAC. Maintain high CRM hygiene and pipeline efficiency.",
+                indicators: ["Annual Recurring Revenue (ARR)", "Marketing Qualified Leads (MQLs)", "Customer Acquisition Cost (CAC)"]
+            },
+            "People & Places": {
+                icon: "fa-building-user",
+                summary: "Designing the physical and cultural environments where Virtans thrive.",
+                core: "Attract, retain, and support world-class talent. Deliver frictionless employee and office experiences.",
+                showup: "Model Virta values. Build psychological safety. Foster radical transparency across the organization.",
+                resources: "Efficient headcount planning and office space management. High-leverage HR tech utilization.",
+                indicators: ["eNPS Score", "Talent Retention", "Onboarding CSAT"]
+            },
+            "Finance & Accounting": {
+                icon: "fa-calculator",
+                summary: "Ensuring Virta's long-term sustainability through rigorous financial planning and precision.",
+                core: "Deliver accurate financial reporting, forecasting, and audit-ready accounting practices.",
+                showup: "Financial integrity. Radical honesty about business metrics. Strategic partnership with budget owners.",
+                resources: "Burn rate optimization and runway stability. Streamlined procurement and payables.",
+                indicators: ["Forecast Accuracy", "Close-to-Reporting Speed", "Gross Margin Stability"]
+            },
+            "Legal & Compliance": {
+                icon: "fa-scale-balanced",
+                summary: "Navigating the complex healthcare landscape to protect and enable Virta's mission.",
+                core: "Manage corporate risk and regulatory compliance. Negotiate mission-aligned enterprise contracts.",
+                showup: "Pragmatic problem-solving. Balancing speed with security. Extreme integrity without exception.",
+                resources: "External legal spend management. Efficient compliance training and audit cycles.",
+                indicators: ["Contract Turnaround", "Compliance Audit Score", "Risk Mitigation Success"]
+            },
+            "Data Science": {
+                icon: "fa-chart-pie",
+                summary: "Harnessing data to prove metabolic reversal and optimize clinical outcomes.",
+                core: "Generate insights to improve clinical efficacy and product performance through rigorous analysis.",
+                showup: "Intellectual honesty. Methodology-first approach. Translate complex data into actionable strategy.",
+                resources: "Data warehouse cost management. Efficient pipeline reliability and request prioritization.",
+                indicators: ["Insight Adoption Rate", "Pipeline Uptime", "Internal Analytical CSAT"]
+            }
+        };
+
+        const plannerTemplates = {
+            ic: {
+                title: "Individual Contributor Template",
+                fields: [
+                    { label: "Core Delivery", sub: "The 'What' - Roles & Responsibilities", example: "Deliver monthly reporting, close 5 accounts, write 10 modules" },
+                    { label: "Show Up", sub: "The 'How' - Culture & Collaboration", example: "Responsive in Slack, proactive in meetings, helps teammates" },
+                    { label: "Resource Use", sub: "The 'Scale' - Time & Efficiency", example: "Uses AI tools to speed up work, manages project deadlines" }
+                ]
+            },
+            leader: {
+                title: "Leader Template",
+                fields: [
+                    { label: "Lead", sub: "The 'What' - Vision & Team Output", example: "Set quarterly OKRs, manage high-performing team, drive strategy" },
+                    { label: "Show Up", sub: "The 'How' - Culture & Coaching", example: "Models Virta values, provides regular feedback, builds psychological safety" },
+                    { label: "Resource Use", sub: "The 'Scale' - People & Budget", example: "Optimizes headcount, manages team budget, focuses on high-leverage work" }
+                ]
+            }
+        };
+
+        let currentPlannerRole = 'ic';
+
+        function switchTab(tabId) {
+            ['roadmap', 'toolkit', 'explorer', 'planner'].forEach(id => {
+                const section = document.getElementById('section-' + id);
+                const btn = document.getElementById('btn-' + id);
+                if (id === tabId) {
+                    section.classList.remove('hidden');
+                    btn.classList.add('tab-active');
+                } else {
+                    section.classList.add('hidden');
+                    btn.classList.remove('tab-active');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if(tabId === 'planner') renderPlanner();
+        }
+
+        function togglePlannerRole(role) {
+            currentPlannerRole = role;
+            document.getElementById('role-ic').classList.toggle('role-toggle-active', role === 'ic');
+            document.getElementById('role-leader').classList.toggle('role-toggle-active', role === 'leader');
+            renderPlanner();
+        }
+
+        function renderPlanner() {
+            const form = document.getElementById('planner-form');
+            const data = plannerTemplates[currentPlannerRole];
+            
+            form.innerHTML = data.fields.map((field, idx) => `
+                <div class="animate-slide-up" style="animation-delay: ${idx * 0.1}s">
+                    <div class="flex flex-col md:flex-row gap-4 mb-6 items-baseline">
+                        <h4 class="brand-heading text-4xl text-virta-darkBlue shrink-0 font-bold">${field.label}</h4>
+                        <span class="text-sm text-gray-400 italic font-medium">${field.sub}</span>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="group">
+                            <label class="block text-[11px] font-black uppercase text-virta-blue opacity-50 tracking-widest mb-3 transition-all group-focus-within:opacity-100">This looks like...</label>
+                            <textarea id="looks-${currentPlannerRole}-${idx}" placeholder="e.g. ${field.example}" class="form-input"></textarea>
+                        </div>
+                        <div class="group">
+                            <label class="block text-[11px] font-black uppercase text-virta-orange opacity-50 tracking-widest mb-3 transition-all group-focus-within:opacity-100">Indicated by...</label>
+                            <textarea id="ind-${currentPlannerRole}-${idx}" placeholder="What specific data or milestone marks success?" class="form-input"></textarea>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterDepts() {
+            const query = document.getElementById('dept-search').value.toLowerCase();
+            const list = document.getElementById('dept-list');
+            list.innerHTML = '';
+            
+            Object.keys(departments).sort().forEach(name => {
+                if (name.toLowerCase().includes(query)) {
+                    const btn = document.createElement('button');
+                    btn.className = "w-full text-left px-6 py-4 rounded-2xl transition-all hover:bg-virta-lightBlue/10 font-bold text-base mb-2 flex items-center justify-between group";
+                    btn.innerHTML = `<span>${name}</span><i class="fa-solid fa-chevron-right text-xs opacity-0 group-hover:opacity-100 transition-all"></i>`;
+                    btn.onclick = () => selectDept(name);
+                    list.appendChild(btn);
+                }
+            });
+        }
+
+        function selectDept(name) {
+            const buttons = document.querySelectorAll('#dept-list button');
+            buttons.forEach(b => {
+                if(b.querySelector('span').innerText === name) b.classList.add('dept-btn-active');
+                else b.classList.remove('dept-btn-active');
+            });
+
+            const dept = departments[name];
+            const detail = document.getElementById('dept-detail');
+            detail.innerHTML = `
+                <div class="w-full h-full flex flex-col animate-fade-in">
+                    <div class="bg-virta-darkBlue p-16 text-white relative">
+                        <i class="fa-solid ${dept.icon} absolute right-12 top-1/2 -translate-y-1/2 text-white/5 text-8xl"></i>
+                        <h3 class="brand-heading text-6xl mb-4 font-bold">${name}</h3>
+                        <p class="text-virta-lightBlue text-2xl font-light opacity-90 max-w-xl leading-relaxed">${dept.summary}</p>
+                    </div>
+                    <div class="bg-gray-50 border-b border-gray-200 px-16 py-4 flex items-start gap-3">
+                        <i class="fa-solid fa-circle-info text-virta-blue mt-0.5"></i>
+                        <p class="text-xs text-gray-500 italic">The department hubs are for illustrative purposes only as suggestions for potential ways your team could clarify on your delivery and how you show up.</p>
+                    </div>
+                    <div class="p-16 grid md:grid-cols-2 gap-12 bg-white flex-grow">
+                        <div class="space-y-10">
+                            <div>
+                                <h4 class="font-black text-virta-blue uppercase text-xs tracking-widest mb-4 flex items-center gap-3"><span class="w-8 h-px bg-virta-blue/30"></span> 01 Core Delivery</h4>
+                                <p class="text-xl text-virta-darkBlue leading-relaxed">${dept.core}</p>
+                            </div>
+                            <div>
+                                <h4 class="font-black text-virta-blue uppercase text-xs tracking-widest mb-4 flex items-center gap-3"><span class="w-8 h-px bg-virta-blue/30"></span> 02 Show Up</h4>
+                                <p class="text-xl text-virta-darkBlue leading-relaxed">${dept.showup}</p>
+                            </div>
+                            <div>
+                                <h4 class="font-black text-virta-orange uppercase text-xs tracking-widest mb-4 flex items-center gap-3"><span class="w-8 h-px bg-virta-orange/30"></span> 03 Resource Use</h4>
+                                <p class="text-xl text-virta-darkBlue leading-relaxed">${dept.resources}</p>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 rounded-[32px] p-10 self-start border border-gray-100">
+                            <h4 class="brand-heading text-2xl mb-8 font-bold text-virta-darkBlue">Success Indicators</h4>
+                            <ul class="space-y-6">
+                                ${dept.indicators.map(ind => `
+                                    <li class="flex items-center gap-4">
+                                        <div class="w-10 h-10 bg-white rounded-xl shadow-sm flex items-center justify-center text-virta-blue shrink-0"><i class="fa-solid fa-chart-simple"></i></div>
+                                        <span class="font-bold text-gray-700">${ind}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openPreview() {
+            const data = plannerTemplates[currentPlannerRole];
+            const modal = document.getElementById('preview-modal');
+            const content = document.getElementById('preview-content');
+            
+            let html = `
+                <div class="text-center mb-16">
+                    <p class="text-xs font-black uppercase tracking-widest text-virta-blue mb-2">Internal Performance Rubric</p>
+                    <h5 class="brand-heading text-5xl font-bold text-virta-darkBlue">${data.title}</h5>
+                    <p class="text-gray-400 mt-2 italic">Created on ${new Date().toLocaleDateString()}</p>
+                </div>
+            `;
+
+            data.fields.forEach((field, idx) => {
+                const looks = document.getElementById(`looks-${currentPlannerRole}-${idx}`).value || "Not defined yet";
+                const inds = document.getElementById(`ind-${currentPlannerRole}-${idx}`).value || "Not defined yet";
+                html += `
+                    <div class="border-l-4 border-virta-blue/20 pl-8">
+                        <h6 class="brand-heading text-3xl font-bold text-virta-darkBlue mb-6">${field.label}</h6>
+                        <div class="grid md:grid-cols-2 gap-12">
+                            <div>
+                                <span class="text-[10px] font-black uppercase text-virta-blue tracking-[0.2em] block mb-2">Impact Goal</span>
+                                <p class="text-gray-700 leading-relaxed">${looks}</p>
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-black uppercase text-virta-orange tracking-[0.2em] block mb-2">Measured By</span>
+                                <p class="text-gray-700 leading-relaxed">${inds}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            content.innerHTML = html;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePreview() {
+            const modal = document.getElementById('preview-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function clearPlanner() {
+            const textareas = document.querySelectorAll('#planner-form textarea');
+            textareas.forEach(t => t.value = '');
+            showToast("Draft cleared.");
+        }
+
+        function exportPlanner() {
+            const data = plannerTemplates[currentPlannerRole];
+            let output = `VIRTA ELEVATE ESSENTIALS TOOLKIT\nRole Focus: ${data.title}\nDate: ${new Date().toLocaleDateString()}\n\n`;
+            
+            data.fields.forEach((field, idx) => {
+                const looks = document.getElementById(`looks-${currentPlannerRole}-${idx}`).value || "TBD";
+                const inds = document.getElementById(`ind-${currentPlannerRole}-${idx}`).value || "TBD";
+                output += `[${field.label.toUpperCase()}]\n`;
+                output += `GOAL: ${looks}\n`;
+                output += `INDICATORS: ${inds}\n\n`;
+            });
+
+            const el = document.createElement('textarea');
+            el.value = output;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            showToast("Copied! Paste into your 1:1 doc.");
+            closePreview();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').innerText = msg;
+            toast.style.opacity = "1";
+            toast.style.transform = "translateX(-50%) translateY(0)";
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                toast.style.transform = "translateX(-50%) translateY(10px)";
+            }, 3000);
+        }
+
+        window.onload = function() {
+            filterDepts();
+            switchTab('roadmap');
+        };
+    </script>
+</body>
+</html>
